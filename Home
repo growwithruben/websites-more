@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebsitesPlusMore | Websites, Branding & Digital Growth</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f9fc;
+      color: #172033;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(1120px, 92%); margin: auto; }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e6ecf5;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0b57d0;
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: #ff8a00; }
+    .nav-links { display: flex; gap: 24px; font-weight: 600; color: #45546c; }
+    .nav-links a:hover { color: #0b57d0; }
+    .btn {
+      display: inline-block;
+      background: #0b57d0;
+      color: #fff;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(11, 87, 208, .22);
+    }
+    .btn.orange { background: #ff8a00; box-shadow: 0 10px 25px rgba(255, 138, 0, .24); }
+    .hero {
+      padding: 86px 0 70px;
+      background:
+        radial-gradient(circle at top right, rgba(255,138,0,.18), transparent 32%),
+        linear-gradient(135deg, #eef5ff 0%, #ffffff 52%, #fff6e9 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 42px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: #e8f0ff;
+      color: #0b57d0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(40px, 6vw, 68px);
+      line-height: 1.02;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 20px;
+      color: #56657a;
+      margin-bottom: 28px;
+      max-width: 620px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .mockup {
+      background: #101827;
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 30px 70px rgba(16, 24, 39, .25);
+      transform: rotate(1deg);
+    }
+    .browser-bar {
+      display: flex; gap: 7px;
+      padding: 0 0 14px;
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: #ff5f56; }
+    .dot:nth-child(2){ background:#ffbd2e; }
+    .dot:nth-child(3){ background:#27c93f; }
+    .screen {
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      min-height: 390px;
+    }
+    .screen-top {
+      height: 150px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0b57d0, #4fa3ff);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .screen-top:after {
+      content: "";
+      position: absolute;
+      width: 170px; height: 170px;
+      background: rgba(255,138,0,.85);
+      border-radius: 50%;
+      right: -45px; bottom: -55px;
+    }
+    .line { height: 12px; background: #e8edf5; border-radius: 999px; margin: 12px 0; }
+    .line.w70 { width: 70%; } .line.w55 { width: 55%; }
+    .cards-mini { display:grid; grid-template-columns: repeat(3,1fr); gap:12px; margin-top:22px; }
+    .mini { height: 78px; border-radius: 14px; background: #f2f6fb; border:1px solid #e6ecf5; }
+    section { padding: 76px 0; }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 42px; }
+    .section-head h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.1; margin-bottom: 12px; letter-spacing: -1px; }
+    .section-head p { color: #637083; font-size: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: #fff;
+      border: 1px solid #e5ebf4;
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 10px 28px rgba(16, 24, 39, .06);
+    }
+    .icon {
+      width: 52px; height: 52px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: #e8f0ff;
+      color: #0b57d0;
+      font-size: 25px;
+      margin-bottom: 18px;
+    }
+    .card h3 { font-size: 22px; margin-bottom: 10px; }
+    .card p, .card li { color: #637083; }
+    .split {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 38px;
+      align-items: center;
+    }
+    .feature-box {
+      background: #0b57d0;
+      color: #fff;
+      border-radius: 28px;
+      padding: 38px;
+      box-shadow: 0 30px 65px rgba(11,87,208,.24);
+    }
+    .feature-box h2 { font-size: 40px; line-height: 1.1; margin-bottom: 18px; }
+    .feature-box p { color: #dce8ff; font-size: 18px; }
+    .checklist { list-style: none; display: grid; gap: 14px; }
+    .checklist li {
+      background: #fff;
+      border: 1px solid #e5ebf4;
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-weight: 700;
+      color: #344256;
+    }
+    .checklist li:before { content: "✓"; color: #ff8a00; font-weight: 900; margin-right: 10px; }
+    .package .price { font-size: 32px; font-weight: 900; color:#0b57d0; margin: 8px 0 14px; }
+    .package ul { padding-left: 19px; display:grid; gap:8px; margin-bottom:22px; }
+    .cta {
+      background: linear-gradient(135deg, #101827, #0b57d0);
+      color: white;
+      text-align: center;
+      border-radius: 34px;
+      padding: 58px 24px;
+    }
+    .cta h2 { font-size: clamp(32px, 5vw, 52px); margin-bottom: 14px; line-height: 1.05; }
+    .cta p { color: #dce8ff; font-size: 19px; max-width: 700px; margin: 0 auto 26px; }
+    footer {
+      background: #101827;
+      color: #aeb9c8;
+      padding: 28px 0;
+      text-align: center;
+    }
+    @media (max-width: 850px) {
+      .hero-grid, .split, .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { display:none; }
+      .mockup { transform: none; }
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">Websites<span>PlusMore</span></div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#packages">Packages</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn" href="#contact">Get Started</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Websites • Branding • Funnels • Automation</span>
+          <h1>Professional websites that help your business look legit and get more leads.</h1>
+          <p>WebsitesPlusMore builds clean, modern websites plus the digital tools your business needs to grow — landing pages, forms, booking pages, SEO basics, and lead follow-up systems.</p>
+          <div class="hero-actions">
+            <a class="btn orange" href="#contact">Request a Website Quote</a>
+            <a class="btn" href="#services">See Services</a>
+          </div>
+        </div>
+        <div class="mockup" aria-label="Website preview mockup">
+          <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="screen">
+            <div class="screen-top"></div>
+            <div class="line w70"></div>
+            <div class="line w55"></div>
+            <div class="cards-mini"><div class="mini"></div><div class="mini"></div><div class="mini"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Everything your business needs online.</h2>
+          <p>Not just a website. A full digital presence designed to turn visitors into customers.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card"><div class="icon">💻</div><h3>Custom Websites</h3><p>Mobile-friendly websites built for local businesses, service companies, creators, and growing brands.</p></div>
+          <div class="card"><div class="icon">🚀</div><h3>Landing Pages</h3><p>High-converting pages for ads, lead magnets, offers, events, and service promotions.</p></div>
+          <div class="card"><div class="icon">🎨</div><h3>Branding & Design</h3><p>Logos, colors, graphics, flyers, business cards, and visuals that make your brand stand out.</p></div>
+          <div class="card"><div class="icon">📈</div><h3>SEO Basics</h3><p>Clean page structure, metadata, keywords, Google indexing setup, and local search foundations.</p></div>
+          <div class="card"><div class="icon">⚙️</div><h3>Forms & Automation</h3><p>Contact forms, booking links, CRM connections, email alerts, and simple lead follow-up flows.</p></div>
+          <div class="card"><div class="icon">🛠️</div><h3>Website Updates</h3><p>Need fixes, edits, new sections, or a full redesign? We can clean up what you already have.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container split">
+        <div class="feature-box">
+          <h2>Simple process. Fast launch. Better first impression.</h2>
+          <p>We help you go from idea to polished website without making the process confusing.</p>
+        </div>
+        <ul class="checklist">
+          <li>Discovery call to understand your business and goals</li>
+          <li>Homepage design with your colors, message, and services</li>
+          <li>Mobile-friendly build with calls-to-action throughout</li>
+          <li>Forms, buttons, links, and basic SEO setup</li>
+          <li>Launch support so your site is ready to share</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="container">
+        <div class="section-head">
+          <h2>Packages built for where you are now.</h2>
+          <p>Use these as starting points. Every project can be customized.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card package">
+            <h3>Starter Site</h3>
+            <div class="price">One Page</div>
+            <ul><li>Modern landing page</li><li>Mobile responsive</li><li>Contact form</li><li>Basic SEO setup</li></ul>
+            <a class="btn" href="#contact">Ask About Starter</a>
+          </div>
+          <div class="card package">
+            <h3>Business Site</h3>
+            <div class="price">Multi Page</div>
+            <ul><li>Home, About, Services, Contact</li><li>Lead capture forms</li><li>Google-ready structure</li><li>Brand styling included</li></ul>
+            <a class="btn orange" href="#contact">Most Popular</a>
+          </div>
+          <div class="card package">
+            <h3>Growth Setup</h3>
+            <div class="price">Website + More</div>
+            <ul><li>Website or funnel</li><li>CRM/automation setup</li><li>Email/SMS lead alerts</li><li>Ongoing updates available</li></ul>
+            <a class="btn" href="#contact">Build My System</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta">
+          <h2>Ready to build your online presence?</h2>
+          <p>Tell us what you need and we’ll help you create a website that looks professional, builds trust, and helps generate leads.</p>
+          <a class="btn orange" href="mailto:hello@websitesplusmore.com?subject=Website Quote Request">Email WebsitesPlusMore</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 WebsitesPlusMore. Websites, branding, funnels, and digital growth tools.</div>
+  </footer>
+</body>
+</html>
